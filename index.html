@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AKMultivision - Fine Dining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+    
+    <header class="topbar sticky">
+      <div class="container">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="Sri Lakshmi Restaurant logo" class="logo">
+          <h1 id="rest-name">Sri Lakshmi Restaurant</h1>
+        </div>
+        <nav class="nav">
+          <a href="#home">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="#reservations">Reservations</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a href="admin.html" class="admin-link">Admin</a>
+          <button id="order-now-btn" class="btn btn-primary">Order Now</button>
+          <button class="mobile-nav-toggle" aria-label="Open navigation">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="mobile-nav">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#reservations">Reservations</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-decoration hero-decoration-1"></div>
+        <div class="hero-decoration hero-decoration-2"></div>
+        <div class="hero-decoration hero-decoration-3"></div>
+        <div class="hero-inner">
+          <h2 class="animate-in">Experience Fine Dining Like Never Before</h2>
+          <p class="animate-in" style="animation-delay: 0.2s;">A Taste That Tells a Story. Discover flavors crafted with passion.</p>
+          <div class="hero-actions animate-in" style="animation-delay: 0.4s;">
+            <button id="view-menu-hero" class="btn btn-secondary">View Menu</button>
+            <button id="book-table-hero" class="btn btn-primary">Book a Table</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section animate-in">
+        <div class="container">
+          <h3>Our Story</h3>
+          <div class="about-content">
+            <img src="assets/restarant.jpg" alt="Restaurant Interior">
+            <div>
+              <p>Born from a passion for authentic flavor and crafted with care, <strong>Sri Lakshmi Restaurant</strong> brings together the warmth of tradition and the creativity of modern cuisine.</p>
+              <p>Every dish tells our story — fresh ingredients, handcrafted recipes, and a team that loves what they do. Join us for an unforgettable dining experience.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="highlights" class="section animate-in">
+        <div class="container">
+          <h3>Why Choose Us</h3>
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <div class="highlight-icon">🌿</div>
+              <h4>Fresh Ingredients</h4>
+              <p>We source the finest local ingredients daily for peak flavor.</p>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">👨‍🍳</div>
+              <h4>Expert Chefs</h4>
+              <p>Our culinary team is led by world-class chefs with a passion for perfection.</p>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">🕯️</div>
+              <h4>Elegant Ambience</h4>
+              <p>An inviting atmosphere perfect for any occasion, from casual to celebratory.</p>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">🚗</div>
+              <h4>Fast Takeaway</h4>
+              <p>Enjoy our exquisite dishes from the comfort of your home.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="section">
+        <div class="container">
+          <h3 class="animate-in">Our Best Sellers</h3>
+          <div id="menu-tabs" class="menu-tabs animate-in"></div>
+          <div id="menu-grid" class="grid"></div>
+          <div class="full-menu-link animate-in">
+            <button class="btn btn-secondary">Explore Full Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="reservations" class="section animate-in">
+        <div class="container">
+          <h3>Reserve Your Table</h3>
+          <form id="reservation-form" class="reservation-form">
+            <input type="text" id="res-name" placeholder="Full Name" required>
+            <input type="email" id="res-email" placeholder="Email Address" required>
+            <input type="tel" id="res-phone" placeholder="Phone Number" required>
+            <input type="date" id="res-date" required>
+            <input type="time" id="res-time" required>
+            <input type="number" id="res-guests" placeholder="Number of Guests" min="1" required>
+            <button type="submit" class="btn btn-primary">Book Now</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <div class="container">
+          <h3 class="animate-in">Our Ambience</h3>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section animate-in">
+        <div class="container">
+          <h3>What Our Guests Say</h3>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <p>"The food is divine, and the service is even better. A must-visit!"</p>
+              <cite>– Sophia M.</cite>
+            </div>
+            <div class="testimonial-card">
+              <p>"I was blown away by the seamless booking process and the beautiful design. This is the future of restaurant websites."</p>
+              <cite>– Alex R.</cite>
+            </div>
+            <div class="testimonial-card">
+              <p>"An absolute gem. The atmosphere is cozy and elegant, and every dish was a masterpiece. We'll be back!"</p>
+              <cite>– David L.</cite>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-details animate-in">
+              <h3>Visit Us</h3>
+              <p>123 Main Street, Downtown, Bangalore</p>
+              <p><strong>Hours:</strong> Mon–Sun: 11 AM – 10 PM</p>
+              <p><strong>Call:</strong> (555) 123-4567</p>
+              <div id="socials" class="socials"></div>
+            </div>
+            <div class="contact-map animate-in">
+              <div class="map-wrap">
+                <iframe
+                  title="map"
+                  src="https://www.google.com/maps?q=12.9716,77.5946&z=15&output=embed"
+                  loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#reservations">Reservations</a>
+            <a href="#about">About</a>
+          </div>
+          <p>&copy; 2025 Sri Lakshmi Restaurant. All Rights Reserved.</p>
+          <p class="design-credit">Designed by <strong>AKMultivision Web Services</strong></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" title="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Modals -->
+    <div id="cart-modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="close-cart" class="modal-close">×</button>
+        <h3>Your Order</h3>
+        <div id="cart-items"></div>
+        <div class="cart-actions">
+          <strong>Total: ₹<span id="cart-total">0</span></strong>
+          <button id="checkout" class="btn btn-primary">Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="checkout-modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="close-checkout" class="modal-close">×</button>
+        <h3>Checkout</h3>
+        <form id="checkout-form">
+          <input type="text" id="cust-name" placeholder="Full name" required>
+          <input type="tel" id="cust-phone" placeholder="Phone" required>
+          <textarea id="cust-address" placeholder="Delivery address" required></textarea>
+          <button type="submit" class="btn btn-primary">Place Order</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

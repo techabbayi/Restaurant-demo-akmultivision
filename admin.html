@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sri Lakshmi Restaurant - Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/logo.svg" alt="Logo" class="sidebar-logo">
+      <span class="sidebar-title">AKMV Admin</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="#" data-page="dashboard" class="active">
+        <i class="fas fa-chart-line nav-icon"></i>
+        <span class="nav-text">Dashboard</span>
+      </a></li>
+      <li><a href="#" data-page="orders">
+        <i class="fas fa-shopping-cart nav-icon"></i>
+        <span class="nav-text">Orders</span>
+      </a></li>
+      <li><a href="#" data-page="reservations">
+        <i class="fas fa-calendar-check nav-icon"></i>
+        <span class="nav-text">Reservations</span>
+      </a></li>
+      <li><a href="#" data-page="menu">
+        <i class="fas fa-utensils nav-icon"></i>
+        <span class="nav-text">Menu Management</span>
+      </a></li>
+      <li><a href="index.html">
+        <i class="fas fa-home nav-icon"></i>
+        <span class="nav-text">Back to Site</span>
+      </a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="admin-header">
+      <button id="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="admin-header-actions">
+        <div class="profile-dropdown">
+          <img src="assets/logo.svg" alt="Admin" class="profile-img">
+          <span>Admin User</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Dashboard Page -->
+      <div id="page-dashboard" class="admin-page active">
+        <h2 class="page-header">Dashboard Overview</h2>
+        
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon coral">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="metric-info">
+              <div class="metric-value" id="metric-orders">0</div>
+              <div class="metric-label">Total Orders</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon gold">
+              <i class="fas fa-rupee-sign"></i>
+            </div>
+            <div class="metric-info">
+              <div class="metric-value" id="metric-revenue">₹0</div>
+              <div class="metric-label">Revenue</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon blue">
+              <i class="fas fa-calendar"></i>
+            </div>
+            <div class="metric-info">
+              <div class="metric-value" id="metric-reservations">0</div>
+              <div class="metric-label">Reservations</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon green">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <div class="metric-info">
+              <div class="metric-value" id="metric-menu-items">0</div>
+              <div class="metric-label">Menu Items</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h3>Recent Orders</h3>
+            <a href="#" data-page="orders" style="color: var(--accent-coral); text-decoration: none; font-weight: 600;">View All →</a>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Page -->
+      <div id="page-orders" class="admin-page">
+        <h2 class="page-header">Orders Management</h2>
+        
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h3>All Orders</h3>
+            <div style="display: flex; gap: 12px;">
+              <button class="btn btn-secondary" style="font-size: 14px; padding: 8px 16px;">
+                <i class="fas fa-filter"></i> Filter
+              </button>
+              <button class="btn btn-primary" style="font-size: 14px; padding: 8px 16px;">
+                <i class="fas fa-download"></i> Export
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date & Time</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reservations Page -->
+      <div id="page-reservations" class="admin-page">
+        <h2 class="page-header">Reservations Management</h2>
+        
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h3>All Reservations</h3>
+            <button class="btn btn-primary" style="font-size: 14px; padding: 8px 16px;">
+              <i class="fas fa-plus"></i> New Reservation
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Guest Name</th>
+                  <th>Phone</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Guests</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reservations-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Management Page -->
+      <div id="page-menu" class="admin-page">
+        <h2 class="page-header">Menu Management</h2>
+        
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h3 id="form-title">Add New Item</h3>
+          </div>
+          <form id="add-item-form" class="form-grid">
+            <input type="hidden" id="item-id">
+            <div class="form-group">
+              <label>Item Name</label>
+              <input type="text" id="item-name" placeholder="e.g., Truffle Pasta" required>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <input type="text" id="item-category" placeholder="e.g., Main Course" required>
+            </div>
+            <div class="form-group">
+              <label>Price (₹)</label>
+              <input type="number" id="item-price" placeholder="e.g., 899" required>
+            </div>
+            <div class="form-group">
+              <label>Image Path</label>
+              <input type="text" id="item-img" placeholder="e.g., assets/food1.svg" required>
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Description</label>
+              <textarea id="item-desc" placeholder="Describe the dish..." required></textarea>
+            </div>
+            <div class="form-actions" style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Item
+              </button>
+              <button type="button" id="cancel-edit" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-section" style="margin-top: 32px;">
+          <div class="admin-section-header">
+            <h3>All Menu Items</h3>
+            <input type="text" placeholder="Search menu..." style="padding: 8px 16px; border-radius: 8px; border: 2px solid #E2E8F0; width: 250px;">
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Price</th>
+                  <th>Category</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="menu-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
